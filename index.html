@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Farhan Umar — Finance & Business Consultant</title>
+<meta name="description" content="Freelance finance analysis, valuation, Shariah-compliant guidance, and business digitalization by Farhan Umar. LUMS ACF student." />
+<meta name="keywords" content="finance consultant, Shariah finance, Islamic finance, business valuation, LUMS, Farhan Umar, market analysis, hedging" />
+<meta name="author" content="Farhan Umar" />
+<meta property="og:title" content="Farhan Umar — Finance & Business Consultant" />
+<meta property="og:description" content="Finance analysis, Shariah-compliant guidance, and business digitalization." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ───────── Design Tokens ───────── */
+:root {
+  --bg: #faf9f5;
+  --bg-alt: #f3f0e8;
+  --fg: #1c1917;
+  --fg-secondary: #57534e;
+  --muted: #78716c;
+  --card: #ffffff;
+  --card-hover: #fefdfb;
+  --border: #e7e5e4;
+  --border-subtle: #f0eeeb;
+  --primary: #1c1917;
+  --primary-fg: #faf9f5;
+  --accent: #b5893b;
+  --accent-soft: rgba(181,137,59,0.10);
+  --accent-glow: rgba(181,137,59,0.06);
+  --secondary: #f0ece0;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0c0c0e;
+  --bg-alt: #141416;
+  --fg: #e8e6e3;
+  --fg-secondary: #a8a29e;
+  --muted: #78716c;
+  --card: #1a1a1e;
+  --card-hover: #1f1f24;
+  --border: #2a2a2e;
+  --border-subtle: #1f1f23;
+  --primary: #e8e6e3;
+  --primary-fg: #0c0c0e;
+  --accent: #d4a84b;
+  --accent-soft: rgba(212,168,75,0.12);
+  --accent-glow: rgba(212,168,75,0.06);
+  --secondary: #1a1a1e;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.4);
+  color-scheme: dark;
+}
+
+/* ───────── Reset & Base ───────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background var(--transition), color var(--transition);
+}
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  font-weight: 500;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ───────── Layout ───────── */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* ───────── Header ───────── */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,249,245,0.82);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--transition), border-color var(--transition);
+}
+[data-theme="dark"] header {
+  background: rgba(12,12,14,0.82);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; gap: 16px;
+}
+.logo {
+  font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.logo .logo-dot { color: var(--accent); }
+.nav-links { display: flex; gap: 28px; list-style: none; font-size: 13px; font-weight: 500; color: var(--muted); }
+.nav-links a { transition: color var(--transition); position: relative; }
+.nav-links a:hover { color: var(--fg); }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1.5px;
+  background: var(--accent); transition: width var(--transition);
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+
+/* Theme Toggle */
+.theme-toggle {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--card); cursor: pointer; display: flex; align-items: center;
+  justify-content: center; font-size: 16px; transition: all var(--transition);
+  color: var(--fg);
+}
+.theme-toggle:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* Mobile Nav Toggle */
+.mobile-toggle {
+  display: none; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--card); cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+}
+.mobile-toggle span {
+  width: 16px; height: 1.5px; background: var(--fg); border-radius: 1px;
+  transition: all var(--transition);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  border: 1px solid transparent; cursor: pointer;
+  transition: all var(--transition); font-family: inherit;
+}
+.btn-primary { background: var(--primary); color: var(--primary-fg); }
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-outline { background: var(--card); border-color: var(--border); color: var(--fg); }
+.btn-outline:hover { background: var(--secondary); border-color: var(--accent); }
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+
+/* ───────── Hero ───────── */
+.hero { padding: 72px 0 88px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--border); background: var(--accent-soft);
+  padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 500;
+  margin-bottom: 20px; color: var(--accent);
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero h1 { font-size: clamp(38px, 6.5vw, 72px); font-weight: 600; }
+.hero h1 .amp { color: var(--accent); font-style: italic; }
+.hero .lead {
+  font-size: clamp(16px, 1.8vw, 19px); color: var(--muted);
+  margin-top: 20px; max-width: 580px; line-height: 1.7;
+}
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+/* Stats Row */
+.stats {
+  margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px;
+}
+.stat .k { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; }
+.stat .v { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.02em; }
+
+/* ───────── Sections ───────── */
+section.sec {
+  border-top: 1px solid var(--border); padding: 72px 0;
+  transition: border-color var(--transition);
+}
+.eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.18em; color: var(--accent);
+}
+.sec h2 { font-size: clamp(28px, 4vw, 46px); margin-top: 10px; margin-bottom: 40px; font-weight: 600; }
+.lead { color: var(--muted); font-size: 16px; max-width: 680px; line-height: 1.75; }
+
+/* ───────── Skills Grid ───────── */
+.grid { display: grid; gap: 10px; }
+.grid-skills { grid-template-columns: 1fr; }
+.skill {
+  display: flex; gap: 12px; align-items: center;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 14px 16px; font-size: 13px; font-weight: 500;
+  transition: all var(--transition);
+}
+.skill:hover { border-color: var(--accent); background: var(--accent-glow); transform: translateX(4px); }
+.skill::before { content: "✦"; color: var(--accent); font-size: 10px; flex-shrink: 0; }
+
+/* ───────── Experience Cards ───────── */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; margin-bottom: 20px;
+  transition: all var(--transition);
+}
+.card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.card .org { font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; }
+.card h3 { font-size: 22px; margin-top: 6px; }
+.card .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card .period { font-size: 12px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.card .desc { color: var(--fg-secondary); margin-top: 14px; font-size: 14px; }
+.achievements { list-style: none; margin-top: 18px; display: grid; gap: 8px; }
+.achievements li { font-size: 13px; padding-left: 20px; position: relative; color: var(--fg-secondary); }
+.achievements li::before { content: "↗"; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+
+/* Projects Grid */
+.projects { display: grid; gap: 20px; }
+
+/* ───────── Insights / Blog ───────── */
+.insights-controls {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px;
+  align-items: center;
+}
+.search-box {
+  flex: 1; min-width: 200px; max-width: 360px;
+  padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--card); font: inherit; font-size: 13px; outline: none;
+  color: var(--fg);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.search-box::placeholder { color: var(--muted); }
+.search-box:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter-pill {
+  padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 500;
+  border: 1px solid var(--border); background: var(--card); cursor: pointer;
+  transition: all var(--transition); color: var(--muted); font-family: inherit;
+}
+.filter-pill:hover { border-color: var(--accent); color: var(--fg); }
+.filter-pill.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+
+.posts-grid { display: grid; gap: 16px; }
+.post-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px; cursor: pointer;
+  transition: all var(--transition); position: relative;
+}
+.post-card:hover {
+  border-color: var(--accent); transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.post-card .post-cat {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--accent); margin-bottom: 10px; display: inline-block;
+}
+.post-card h3 { font-size: 18px; margin-bottom: 8px; line-height: 1.3; }
+.post-card .post-date { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+.post-card .post-summary { font-size: 13px; color: var(--fg-secondary); line-height: 1.65; }
+.post-card .read-more {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 14px;
+  transition: gap var(--transition);
+}
+.post-card:hover .read-more { gap: 8px; }
+.no-posts {
+  text-align: center; padding: 48px 24px; color: var(--muted); font-size: 14px;
+  border: 1px dashed var(--border); border-radius: var(--radius);
+}
+
+/* ───────── Post Modal ───────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+  padding: 24px; opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.modal-overlay.open { display: flex; opacity: 1; }
+.modal {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); max-width: 680px; width: 100%;
+  max-height: 80vh; overflow-y: auto; padding: 36px;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(12px); transition: transform 0.3s ease;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 24px; gap: 16px;
+}
+.modal-close {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--bg); cursor: pointer; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); transition: all var(--transition); flex-shrink: 0;
+}
+.modal-close:hover { border-color: var(--accent); color: var(--fg); }
+.modal .post-cat { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+.modal h2 { font-size: 26px; margin-top: 8px; margin-bottom: 4px; }
+.modal .post-date { font-size: 12px; color: var(--muted); }
+.modal-body { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 24px; }
+.modal-body p { font-size: 14px; line-height: 1.8; color: var(--fg-secondary); margin-bottom: 16px; }
+.modal-body p:last-child { margin-bottom: 0; }
+
+/* ───────── Contact ───────── */
+.contact-grid { display: grid; gap: 40px; }
+.contact-info { display: grid; gap: 10px; font-size: 13px; margin-top: 20px; }
+.contact-info a, .contact-info div {
+  display: flex; align-items: center; gap: 12px; padding: 8px 0;
+  transition: color var(--transition);
+}
+.contact-info a:hover { color: var(--accent); }
+.contact-info .ic {
+  color: var(--accent); font-weight: 700; font-size: 14px; width: 20px; text-align: center;
+}
+
+form {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; display: grid; gap: 14px;
+}
+.row { display: grid; gap: 14px; }
+label {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--muted); display: block; margin-bottom: 6px;
+}
+input, textarea {
+  width: 100%; border: 1px solid var(--border); background: var(--bg);
+  border-radius: var(--radius-sm); padding: 10px 14px; font: inherit;
+  font-size: 13px; outline: none; color: var(--fg);
+  transition: border var(--transition), box-shadow var(--transition), background var(--transition);
+}
+input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.err { color: #dc2626; font-size: 11px; margin-top: 4px; display: none; }
+.err.show { display: block; }
+.success {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 40px; text-align: center; display: none;
+}
+.success.show { display: block; }
+.success h3 { font-size: 22px; margin-top: 10px; }
+.success p { color: var(--muted); margin-top: 8px; font-size: 13px; }
+
+/* ───────── Footer ───────── */
+footer {
+  border-top: 1px solid var(--border); padding: 36px 0;
+  font-size: 13px; color: var(--muted);
+  transition: border-color var(--transition);
+}
+footer .wrap {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: 16px; align-items: center;
+}
+footer a { transition: color var(--transition); }
+footer a:hover { color: var(--accent); }
+footer .links { display: flex; gap: 20px; }
+
+/* ───────── Responsive ───────── */
+@media (min-width: 640px) {
+  .grid-skills { grid-template-columns: 1fr 1fr; }
+  .achievements { grid-template-columns: 1fr 1fr; }
+  .row { grid-template-columns: 1fr 1fr; }
+  .posts-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 768px) {
+  .stats { grid-template-columns: repeat(4, 1fr); }
+  .projects { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .grid-skills { grid-template-columns: repeat(3, 1fr); }
+  .contact-grid { grid-template-columns: 1fr 1.4fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.show {
+    display: flex; flex-direction: column; position: absolute;
+    top: 100%; left: 0; right: 0; background: var(--card);
+    border-bottom: 1px solid var(--border); padding: 16px 24px;
+    gap: 16px; box-shadow: var(--shadow-md);
+  }
+  .mobile-toggle { display: flex; }
+  .hire-btn { display: none; }
+}
+
+/* ───────── Scrollbar ───────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ───────── Fade-in animation ───────── */
+.fade-up {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body id="top">
+
+<!-- ═══════ HEADER ═══════ -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">Farhan<span class="logo-dot">.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#insights">Insights</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">☀</button>
+      <a href="#contact" class="btn btn-primary btn-sm hire-btn">Hire me</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span> Available for freelance projects</span>
+    <h1 class="fade-up">Finance <span class="amp">&</span><br>Business Consultant</h1>
+    <p class="lead fade-up">Turning numbers into decisions. Helping small businesses analyze, digitize, and grow — with a focus on ethical, Shariah-compliant guidance.</p>
+    <div class="cta fade-up">
+      <a href="#contact" class="btn btn-primary">Start a project →</a>
+      <a href="mailto:krfarhanumar007@gmail.com" class="btn btn-outline">Email me</a>
+    </div>
+    <div class="stats fade-up">
+      <div class="stat"><div class="k">2+</div><div class="v">Years running a business</div></div>
+      <div class="stat"><div class="k">LKR 500K+</div><div class="v">Inventory managed</div></div>
+      <div class="stat"><div class="k">10–30%</div><div class="v">Value uplift on stones</div></div>
+      <div class="stat"><div class="k">LUMS</div><div class="v">BSc Accounting & Finance</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="sec fade-up" id="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2>Analyst's mind, operator's hands.</h2>
+    <p class="lead">I'm a BSc Accounting & Finance student at LUMS with two years of hands-on entrepreneurial experience running a gemstone trading operation in Sri Lanka. I combine rigorous financial analysis with real-world business judgment — having managed inventory, margins, supplier relationships, and digital workflows. I take on freelance projects in financial analysis, company valuation, and small business digitalization.</p>
+  </div>
+</section>
+
+<!-- ═══════ SKILLS ═══════ -->
+<section class="sec fade-up" id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Capabilities</p>
+    <h2>What I bring to your project.</h2>
+    <div class="grid grid-skills">
+      <div class="skill">Financial analysis & valuation</div>
+      <div class="skill">Ratio & benchmarking analysis</div>
+      <div class="skill">Sales negotiation & deal structuring</div>
+      <div class="skill">Business digitalization</div>
+      <div class="skill">Inventory & margin management</div>
+      <div class="skill">Cross-cultural business operations</div>
+      <div class="skill">Supplier & partner coordination</div>
+      <div class="skill">Spreadsheet workflow design</div>
+      <div class="skill">Shariah-compliant finance guidance</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EXPERIENCE ═══════ -->
+<section class="sec fade-up" id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Experience</p>
+    <h2>Real businesses, real outcomes.</h2>
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="org">Self-operated</div>
+          <h3>Gemstone Trading Entrepreneur</h3>
+          <div class="meta">Beruwala, Sri Lanka</div>
+        </div>
+        <div class="period">Jan 2023 — Sep 2024</div>
+      </div>
+      <p class="desc">Ran a gemstone trading operation, sourcing raw stones, supervising cutting and polishing, and managing export sales.</p>
+      <ul class="achievements">
+        <li>Managed inventory above LKR 500,000</li>
+        <li>Improved stone value by 10–30% through cutting & polishing decisions</li>
+        <li>Maintained average margins near 12%</li>
+        <li>Reduced supply delays by ~20% through trusted partnerships</li>
+      </ul>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="org">Commercial Kitchen Aid (Freelance)</div>
+          <h3>Business Digitalization Assistant</h3>
+          <div class="meta">Beruwala, Sri Lanka</div>
+        </div>
+        <div class="period">Jan 2024 — Sep 2024</div>
+      </div>
+      <p class="desc">Helped a commercial kitchen supplies business shift from manual records to digital spreadsheets, improving expense tracking and workflow visibility.</p>
+      <ul class="achievements">
+        <li>Mapped daily tasks and created digital logs</li>
+        <li>Trained two workers on digital tracking tools</li>
+        <li>Reduced manual errors by ~30%</li>
+        <li>Improved daily process visibility</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════ PROJECTS ═══════ -->
+<section class="sec fade-up" id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Selected work</p>
+    <h2>Projects & case studies.</h2>
+    <div class="projects">
+      <article class="card" style="margin:0">
+        <div class="org">LUMS — Finance Course</div>
+        <h3 style="font-size:20px">Indus Motor Company Valuation</h3>
+        <div class="period" style="margin-top:4px">Sep 2025 — Oct 2025</div>
+        <ul class="achievements" style="grid-template-columns:1fr">
+          <li>Built and reviewed 3-year financial statements with ratio & industry benchmarking</li>
+          <li>Analyzed liquidity, profitability, efficiency, and risk metrics</li>
+          <li>Delivered presentation and written report with full valuation thesis</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ INSIGHTS / BLOG ═══════ -->
+<section class="sec fade-up" id="insights">
+  <div class="wrap">
+    <p class="eyebrow">Insights & Guidance</p>
+    <h2>Market, Hedging & Shariah Finance.</h2>
+    <p class="lead" style="margin-bottom:32px">My notes on how the market moved, hedging strategies, and how to approach finance through Shariah-compliant principles. Written simply so anyone can follow along.</p>
+
+    <div class="insights-controls">
+      <input type="text" class="search-box" id="postSearch" placeholder="Search posts..." aria-label="Search posts">
+      <div class="filter-pills" id="filterPills">
+        <button class="filter-pill active" data-cat="all">All</button>
+      </div>
+    </div>
+
+    <div class="posts-grid" id="postsGrid">
+      <div class="no-posts">Loading insights...</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EDUCATION ═══════ -->
+<section class="sec fade-up" id="education">
+  <div class="wrap">
+    <p class="eyebrow">Education</p>
+    <h2>Academic foundation.</h2>
+    <article class="card" style="margin:0">
+      <div class="card-head">
+        <div>
+          <div class="org">Lahore University of Management Sciences (LUMS)</div>
+          <h3>BSc (Honors) Accounting & Finance</h3>
+          <div class="meta">Lahore, Pakistan</div>
+        </div>
+        <div class="period">Sep 2024 — Present</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section class="sec fade-up" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's work together.</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="lead">Have a financial analysis, valuation, or business digitalization project? Send a short brief and I'll reply within 48 hours.</p>
+        <div class="contact-info">
+          <a href="mailto:krfarhanumar007@gmail.com"><span class="ic">✉</span> krfarhanumar007@gmail.com</a>
+          <a href="tel:+94797974479"><span class="ic">✆</span> +94 79 797 4479</a>
+          <a href="https://www.linkedin.com/in/007-farhan-umar-" target="_blank" rel="noreferrer"><span class="ic">in</span> LinkedIn</a>
+          <div><span class="ic">◉</span> Lahore, Pakistan</div>
+        </div>
+      </div>
+      <div>
+        <form id="contactForm" novalidate>
+          <div class="row">
+            <div>
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" required />
+              <div class="err" data-for="name">Required</div>
+            </div>
+            <div>
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" required />
+              <div class="err" data-for="email">Valid email required</div>
+            </div>
+          </div>
+          <div>
+            <label for="f-subject">Subject</label>
+            <input id="f-subject" name="subject" required />
+            <div class="err" data-for="subject">Required</div>
+          </div>
+          <div>
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="5" required></textarea>
+            <div class="err" data-for="message">Required</div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-self:start">Send message →</button>
+        </form>
+        <div class="success" id="successMsg">
+          <h3>Message ready to send</h3>
+          <p>Your email client should open shortly. If it doesn't, email me directly at krfarhanumar007@gmail.com.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Farhan Umar. All rights reserved.</div>
+    <div class="links">
+      <a href="mailto:krfarhanumar007@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/007-farhan-umar-" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ POST READER MODAL ═══════ -->
+<div class="modal-overlay" id="postModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="post-cat" id="modalCat"></div>
+        <h2 id="modalTitle"></h2>
+        <div class="post-date" id="modalDate"></div>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ═══════ SCRIPTS ═══════ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ── Year ── */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ── Theme Toggle ── */
+  const html = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('theme');
+  if (saved) {
+    html.setAttribute('data-theme', saved);
+    toggle.textContent = saved === 'dark' ? '☾' : '☀';
+  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    html.setAttribute('data-theme', 'dark');
+    toggle.textContent = '☾';
+  }
+  toggle.addEventListener('click', function() {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    toggle.textContent = next === 'dark' ? '☾' : '☀';
+  });
+
+  /* ── Mobile Nav ── */
+  var mobileToggle = document.getElementById('mobileToggle');
+  var navLinks = document.getElementById('navLinks');
+  mobileToggle.addEventListener('click', function() {
+    navLinks.classList.toggle('show');
+  });
+  navLinks.addEventListener('click', function(e) {
+    if (e.target.tagName === 'A') navLinks.classList.remove('show');
+  });
+
+  /* ── Fade-in on scroll ── */
+  var fadeEls = document.querySelectorAll('.fade-up');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  fadeEls.forEach(function(el) { observer.observe(el); });
+
+  /* ── Contact Form ── */
+  var form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.querySelectorAll('.err').forEach(function(el) { el.classList.remove('show'); });
+    var data = Object.fromEntries(new FormData(form).entries());
+    var ok = true;
+    ['name','subject','message'].forEach(function(k) {
+      if (!data[k].trim()) { document.querySelector('.err[data-for="'+k+'"]').classList.add('show'); ok = false; }
+    });
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email || '')) {
+      document.querySelector('.err[data-for="email"]').classList.add('show'); ok = false;
+    }
+    if (!ok) return;
+    var subject = encodeURIComponent(data.subject);
+    var body = encodeURIComponent(data.message + '\n\n— ' + data.name);
+    window.location.href = 'mailto:krfarhanumar007@gmail.com?subject=' + subject + '&body=' + body;
+    form.style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+  });
+
+  /* ── Blog / Insights System ── */
+  var postsGrid = document.getElementById('postsGrid');
+  var filterPills = document.getElementById('filterPills');
+  var searchBox = document.getElementById('postSearch');
+  var allPosts = [];
+  var activeFilter = 'all';
+
+  // Format date nicely
+  function formatDate(dateStr) {
+    var d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  // Render posts
+  function renderPosts() {
+    var query = searchBox.value.toLowerCase().trim();
+    var filtered = allPosts.filter(function(p) {
+      var matchCat = activeFilter === 'all' || p.category.toLowerCase() === activeFilter.toLowerCase();
+      var matchSearch = !query ||
+        p.title.toLowerCase().includes(query) ||
+        p.summary.toLowerCase().includes(query) ||
+        p.category.toLowerCase().includes(query);
+      return matchCat && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+      postsGrid.innerHTML = '<div class="no-posts">No posts found' + (query ? ' for "' + query + '"' : '') + '.</div>';
+      return;
+    }
+
+    postsGrid.innerHTML = filtered.map(function(p) {
+      return '<article class="post-card" data-id="' + p.id + '">' +
+        '<div class="post-cat">' + p.category + '</div>' +
+        '<h3>' + p.title + '</h3>' +
+        '<div class="post-date">' + formatDate(p.date) + '</div>' +
+        '<p class="post-summary">' + p.summary + '</p>' +
+        '<span class="read-more">Read more →</span>' +
+        '</article>';
+    }).join('');
+
+    // Attach click events
+    document.querySelectorAll('.post-card').forEach(function(card) {
+      card.addEventListener('click', function() {
+        var id = parseInt(card.getAttribute('data-id'));
+        openPost(id);
+      });
+    });
+  }
+
+  // Build filter pills from categories
+  function buildFilters() {
+    var cats = [];
+    allPosts.forEach(function(p) {
+      if (cats.indexOf(p.category) === -1) cats.push(p.category);
+    });
+    // Keep "All" pill, add category pills
+    filterPills.innerHTML = '<button class="filter-pill active" data-cat="all">All</button>' +
+      cats.map(function(c) {
+        return '<button class="filter-pill" data-cat="' + c + '">' + c + '</button>';
+      }).join('');
+
+    filterPills.querySelectorAll('.filter-pill').forEach(function(pill) {
+      pill.addEventListener('click', function() {
+        activeFilter = pill.getAttribute('data-cat');
+        filterPills.querySelectorAll('.filter-pill').forEach(function(p) { p.classList.remove('active'); });
+        pill.classList.add('active');
+        renderPosts();
+      });
+    });
+  }
+
+  // Search
+  searchBox.addEventListener('input', renderPosts);
+
+  // Open modal
+  var modal = document.getElementById('postModal');
+  function openPost(id) {
+    var post = allPosts.find(function(p) { return p.id === id; });
+    if (!post) return;
+    document.getElementById('modalCat').textContent = post.category;
+    document.getElementById('modalTitle').textContent = post.title;
+    document.getElementById('modalDate').textContent = formatDate(post.date);
+    // Convert plain text paragraphs to HTML
+    var html = post.content.split('\n').filter(function(line) {
+      return line.trim() !== '';
+    }).map(function(para) {
+      return '<p>' + para.trim() + '</p>';
+    }).join('');
+    document.getElementById('modalBody').innerHTML = html;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  // Close modal
+  document.getElementById('modalClose').addEventListener('click', function() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Load posts from posts.json
+  fetch('posts.json')
+    .then(function(res) {
+      if (!res.ok) throw new Error('No posts file');
+      return res.json();
+    })
+    .then(function(data) {
+      allPosts = data.sort(function(a, b) {
+        return new Date(b.date) - new Date(a.date);
+      });
+      buildFilters();
+      renderPosts();
+    })
+    .catch(function() {
+      postsGrid.innerHTML = '<div class="no-posts">No insights posted yet. Check back soon!</div>';
+    });
+
+})();
+</script>
+</body>
+</html>

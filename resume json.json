@@ -1,0 +1,82 @@
+{
+  "personal_information": {
+    "name": "Farhan Umar",
+    "date": "04/11/2025",
+    "location": {
+      "city": "Lahore",
+      "country": "Pakistan"
+    },
+    "contact": {
+      "phone": "+94797974479",
+      "email": "krfarhanumar007@gmail.com",
+      "linkedin": "www.linkedin.com/in/007-farhan-umar-"
+    }
+  },
+  "education": [
+    {
+      "degree": "BSc (Honors) Accounting & Finance",
+      "institution": "Lahore University of Management Sciences (LUMS)",
+      "location": {
+        "city": "Lahore",
+        "country": "Pakistan"
+      },
+      "start_date": "Sep 2024",
+      "end_date": "Present"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Gemstone Trading Entrepreneur",
+      "company": null,
+      "location": {
+        "city": "Beruwala",
+        "country": "Sri Lanka"
+      },
+      "start_date": "Jan 2023",
+      "end_date": "Sep 2024",
+      "description": "Ran a small gemstone trading operation, sourcing raw stones, supervising cutting and polishing, and managing export sales. Built supplier and buyer relationships, negotiated pricing, and handled logistics.",
+      "achievements": [
+        "Managed inventory above LKR 500,000",
+        "Improved stone value by 10–30%",
+        "Maintained average margins near 12%",
+        "Reduced supply delays by ~20% through trusted partnerships"
+      ]
+    },
+    {
+      "role": "Business Digitalization Assistant (Freelance)",
+      "company": "Commercial Kitchen Aid (Small supplies Business)",
+      "location": {
+        "city": "Beruwala",
+        "country": "Sri Lanka"
+      },
+      "start_date": "Jan 2024",
+      "end_date": "Sep 2024",
+      "description": "Helped a Commercial Kitchen Supplies business shift from manual records to basic spreadsheets to improve expenses and workflow tracking.",
+      "achievements": [
+        "Mapped daily tasks and created simple digital logs",
+        "Trained two workers to use digital tracking tools",
+        "Reduced manual errors by ~30%",
+        "Improved daily process visibility"
+      ]
+    }
+  ],
+  "academic_projects": [
+    {
+      "project_name": "Finance Course - Company Evaluation project",
+      "organization": "Indus Motor Company Limited (IMC)",
+      "start_date": "Sep 2025",
+      "end_date": "Oct 2025",
+      "details": [
+        "Built and reviewed 3-year financial statements and performed ratio & industry benchmarking analysis",
+        "Analyzed liquidity, profitability, efficiency, and risk metrics to evaluate company value and returns",
+        "Delivered presentation and written report demonstrating academic rigor & financial analysis skills"
+      ]
+    }
+  ],
+  "skills_and_strengths": [
+    "Financial analysis and basic valuation",
+    "Hands-on business experience with real capital risk",
+    "Sales negotiation and deal structuring, coordinating with suppliers, workers, and partners",
+    "Operating in different cultural and business environments (Sri Lanka & Pakistan)"
+  ]
+}

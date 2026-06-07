@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Farhan Umar — Finance & Business Consultant</title>
+<meta name="description" content="Freelance finance analysis, valuation, and business digitalization by Farhan Umar." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfaf6; --fg:#2a2520; --muted:#7a716a; --card:#fff;
+    --border:#e8e3da; --primary:#2f2820; --primary-fg:#fbfaf6;
+    --accent:#c08a3e; --secondary:#f1ecde;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;letter-spacing:-.02em;line-height:1.1;font-weight:500}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:50;background:rgba(251,250,246,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .nav .logo{font-family:'Fraunces',serif;font-weight:600;font-size:18px}
+  .nav ul{display:flex;gap:32px;list-style:none;font-size:14px;color:var(--muted)}
+  .nav ul a:hover{color:var(--fg)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid transparent;cursor:pointer;transition:opacity .2s}
+  .btn-primary{background:var(--primary);color:var(--primary-fg)}
+  .btn-primary:hover{opacity:.9}
+  .btn-outline{background:var(--card);border-color:var(--border)}
+  .btn-outline:hover{background:var(--secondary)}
+  @media(max-width:640px){.nav ul,.nav .hire{display:none}}
+  .hero{padding:80px 0 100px}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(241,236,222,.6);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:500;margin-bottom:20px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .hero h1{font-size:clamp(40px,7vw,80px)}
+  .hero h1 .amp{color:var(--accent)}
+  .hero p.lead{font-size:clamp(17px,2vw,21px);color:var(--muted);margin-top:24px;max-width:640px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+  .stats{margin-top:64px;padding-top:40px;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+  @media(min-width:768px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat .k{font-family:'Fraunces',serif;font-size:28px}
+  .stat .v{font-size:13px;color:var(--muted);margin-top:4px}
+  section.sec{border-top:1px solid var(--border);padding:80px 0}
+  .eyebrow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:var(--accent)}
+  .sec h2{font-size:clamp(32px,4.5vw,52px);margin-top:12px;margin-bottom:48px}
+  .lead{color:var(--muted);font-size:17px;max-width:720px}
+  .grid{display:grid;gap:12px}
+  .grid-skills{grid-template-columns:1fr}
+  @media(min-width:640px){.grid-skills{grid-template-columns:1fr 1fr}}
+  @media(min-width:1024px){.grid-skills{grid-template-columns:repeat(3,1fr)}}
+  .skill{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:14px;font-weight:500}
+  .skill::before{content:"✓";color:var(--accent);font-weight:700;flex-shrink:0}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px;margin-bottom:24px}
+  .card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
+  .card .org{font-size:12px;font-weight:500;color:var(--accent)}
+  .card h3{font-size:24px;margin-top:8px}
+  .card .meta{font-size:13px;color:var(--muted);margin-top:4px}
+  .card .period{font-size:13px;color:var(--muted)}
+  .card .desc{color:var(--muted);margin-top:16px}
+  .achievements{list-style:none;margin-top:20px;display:grid;gap:8px}
+  @media(min-width:640px){.achievements{grid-template-columns:1fr 1fr}}
+  .achievements li{font-size:14px;padding-left:20px;position:relative}
+  .achievements li::before{content:"↗";position:absolute;left:0;color:var(--accent)}
+  .projects{display:grid;gap:24px}
+  @media(min-width:768px){.projects{grid-template-columns:1fr 1fr}}
+  .contact-grid{display:grid;gap:48px}
+  @media(min-width:1024px){.contact-grid{grid-template-columns:1fr 1.4fr}}
+  .contact-info{display:grid;gap:12px;font-size:14px;margin-top:24px}
+  .contact-info a,.contact-info div{display:flex;align-items:center;gap:12px}
+  .contact-info .ic{color:var(--accent);font-weight:700}
+  form{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px;display:grid;gap:16px}
+  .row{display:grid;gap:16px}
+  @media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
+  label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:8px}
+  input,textarea{width:100%;border:1px solid var(--border);background:var(--card);border-radius:10px;padding:12px 16px;font:inherit;font-size:14px;outline:none;transition:border .15s,box-shadow .15s;font-family:inherit}
+  input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(192,138,62,.18)}
+  .err{color:#b91c1c;font-size:12px;margin-top:4px;display:none}
+  .err.show{display:block}
+  .success{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:48px;text-align:center;display:none}
+  .success.show{display:block}
+  .success h3{font-size:24px;margin-top:12px}
+  .success p{color:var(--muted);margin-top:8px;font-size:14px}
+  footer{border-top:1px solid var(--border);padding:40px 0;font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+  footer a:hover{color:var(--fg)}
+  footer .links{display:flex;gap:24px}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">Farhan Umar</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary hire">Hire me</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span> Available for freelance projects</span>
+    <h1>Finance <span class="amp">&</span> Business Consultant</h1>
+    <p class="lead">Turning numbers into decisions. Helping small businesses analyze, digitize, and grow.</p>
+    <div class="cta">
+      <a href="#contact" class="btn btn-primary">Start a project →</a>
+      <a href="mailto:krfarhanumar007@gmail.com" class="btn btn-outline">Email me</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">2+</div><div class="v">Years running a business</div></div>
+      <div class="stat"><div class="k">LKR 500K+</div><div class="v">Inventory managed</div></div>
+      <div class="stat"><div class="k">10–30%</div><div class="v">Value uplift on stones</div></div>
+      <div class="stat"><div class="k">LUMS</div><div class="v">BSc Accounting & Finance</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2>Analyst's mind, operator's hands.</h2>
+    <p class="lead">I'm a BSc Accounting & Finance student at LUMS with two years of hands-on entrepreneurial experience running a gemstone trading operation in Sri Lanka. I combine rigorous financial analysis with real-world business judgment — having managed inventory, margins, supplier relationships, and digital workflows. I take on freelance projects in financial analysis, company valuation, and small business digitalization.</p>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Capabilities</p>
+    <h2>What I bring to your project.</h2>
+    <div class="grid grid-skills">
+      <div class="skill">Financial analysis & valuation</div>
+      <div class="skill">Ratio & benchmarking analysis</div>
+      <div class="skill">Sales negotiation & deal structuring</div>
+      <div class="skill">Business digitalization</div>
+      <div class="skill">Inventory & margin management</div>
+      <div class="skill">Cross-cultural business operations</div>
+      <div class="skill">Supplier & partner coordination</div>
+      <div class="skill">Spreadsheet workflow design</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Experience</p>
+    <h2>Real businesses, real outcomes.</h2>
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="org">Self-operated</div>
+          <h3>Gemstone Trading Entrepreneur</h3>
+          <div class="meta">Beruwala, Sri Lanka</div>
+        </div>
+        <div class="period">Jan 2023 — Sep 2024</div>
+      </div>
+      <p class="desc">Ran a gemstone trading operation, sourcing raw stones, supervising cutting and polishing, and managing export sales.</p>
+      <ul class="achievements">
+        <li>Managed inventory above LKR 500,000</li>
+        <li>Improved stone value by 10–30% through cutting & polishing decisions</li>
+        <li>Maintained average margins near 12%</li>
+        <li>Reduced supply delays by ~20% through trusted partnerships</li>
+      </ul>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="org">Commercial Kitchen Aid (Freelance)</div>
+          <h3>Business Digitalization Assistant</h3>
+          <div class="meta">Beruwala, Sri Lanka</div>
+        </div>
+        <div class="period">Jan 2024 — Sep 2024</div>
+      </div>
+      <p class="desc">Helped a commercial kitchen supplies business shift from manual records to digital spreadsheets, improving expense tracking and workflow visibility.</p>
+      <ul class="achievements">
+        <li>Mapped daily tasks and created digital logs</li>
+        <li>Trained two workers on digital tracking tools</li>
+        <li>Reduced manual errors by ~30%</li>
+        <li>Improved daily process visibility</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Selected work</p>
+    <h2>Projects & case studies.</h2>
+    <div class="projects">
+      <article class="card" style="margin:0">
+        <div class="org">LUMS — Finance Course</div>
+        <h3 style="font-size:20px">Indus Motor Company Valuation</h3>
+        <div class="period" style="margin-top:4px">Sep 2025 — Oct 2025</div>
+        <ul class="achievements" style="grid-template-columns:1fr">
+          <li>Built and reviewed 3-year financial statements with ratio & industry benchmarking</li>
+          <li>Analyzed liquidity, profitability, efficiency, and risk metrics</li>
+          <li>Delivered presentation and written report with full valuation thesis</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="education">
+  <div class="wrap">
+    <p class="eyebrow">Education</p>
+    <h2>Academic foundation.</h2>
+    <article class="card" style="margin:0">
+      <div class="card-head">
+        <div>
+          <div class="org">Lahore University of Management Sciences (LUMS)</div>
+          <h3>BSc (Honors) Accounting & Finance</h3>
+          <div class="meta">Lahore, Pakistan</div>
+        </div>
+        <div class="period">Sep 2024 — Present</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's work together.</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="lead">Have a financial analysis, valuation, or business digitalization project? Send a short brief and I'll reply within 48 hours.</p>
+        <div class="contact-info">
+          <a href="mailto:krfarhanumar007@gmail.com"><span class="ic">✉</span> krfarhanumar007@gmail.com</a>
+          <a href="tel:+94797974479"><span class="ic">✆</span> +94 79 797 4479</a>
+          <a href="https://www.linkedin.com/in/007-farhan-umar-" target="_blank" rel="noreferrer"><span class="ic">in</span> LinkedIn</a>
+          <div><span class="ic">◉</span> Lahore, Pakistan</div>
+        </div>
+      </div>
+      <div>
+        <form id="contactForm" novalidate>
+          <div class="row">
+            <div>
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" required />
+              <div class="err" data-for="name">Required</div>
+            </div>
+            <div>
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" required />
+              <div class="err" data-for="email">Valid email required</div>
+            </div>
+          </div>
+          <div>
+            <label for="f-subject">Subject</label>
+            <input id="f-subject" name="subject" required />
+            <div class="err" data-for="subject">Required</div>
+          </div>
+          <div>
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="5" required></textarea>
+            <div class="err" data-for="message">Required</div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-self:start">Send message →</button>
+        </form>
+        <div class="success" id="successMsg">
+          <h3>Message ready to send</h3>
+          <p>Your email client should open shortly. If it doesn't, email me directly at krfarhanumar007@gmail.com.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Farhan Umar. All rights reserved.</div>
+    <div class="links">
+      <a href="mailto:krfarhanumar007@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/007-farhan-umar-" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    document.querySelectorAll('.err').forEach(el=>el.classList.remove('show'));
+    const data = Object.fromEntries(new FormData(form).entries());
+    let ok = true;
+    ['name','subject','message'].forEach(k=>{ if(!data[k].trim()){ document.querySelector('.err[data-for="'+k+'"]').classList.add('show'); ok=false; }});
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email||'')){ document.querySelector('.err[data-for="email"]').classList.add('show'); ok=false; }
+    if(!ok) return;
+    const subject = encodeURIComponent(data.subject);
+    const body = encodeURIComponent(data.message + '\n\n— ' + data.name);
+    window.location.href = 'mailto:krfarhanumar007@gmail.com?subject=' + subject + '&body=' + body;
+    form.style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+  });
+</script>
+</body>
+</html>
